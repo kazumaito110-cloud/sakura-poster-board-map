@@ -71,11 +71,11 @@ export default function BoardMap() {
       ...STATUSES.map((st) => el('button', {
         type: 'button',
         class: 'sbtn' + (st.value === b.status ? ' on' : ''),
-        style: `--c:${st.color}`,
+        style: `--c:${st.accent}`,
         onclick: () => reqRef.current(b.id, st.value),
       }, st.label)));
     return el('div', { class: 'pop' },
-      el('div', { class: 'pid' }, `${b.id}`, el('span', { class: 'pst', style: `background:${s.color}` }, s.label)),
+      el('div', { class: 'pid' }, `${b.id}`, el('span', { class: 'pst', style: `background:${s.accent}` }, s.label)),
       el('div', { class: 'pplace' }, b.place),
       el('div', { class: 'paddr' }, b.address),
       buttons,
