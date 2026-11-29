@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; color: #1a1a1a; }
+.app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.loading { padding: 24px; font-size: 16px; }
+
+.bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; padding-top: max(8px, env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid #ddd; }
+.title { font-weight: 700; font-size: 15px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.live.live { color: #1B5E20; background: #E8F5E9; }
+.live.live .dot { animation: pulse 1.6s infinite; }
+.live.connecting { color: #8D6E00; background: #FFF8E1; }
+.live.offline { color: #B71C1C; background: #FFEBEE; }
+@keyframes pulse { 50% { opacity: .3; } }
+.gear { font-size: 12px; border: 1px solid #bbb; background: #fafafa; border-radius: 6px; padding: 5px 8px; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chips { display: flex; gap: 6px; padding: 6px 10px; overflow-x: auto; background: #fff; border-bottom: 1px solid #eee; align-items: center; }
+.prog { font-size: 13px; font-weight: 700; white-space: nowrap; margin-right: 4px; }
+.chip { display: flex; align-items: center; gap: 5px; font-size: 13px; border: 1px solid #ccc; border-radius: 999px; padding: 4px 10px; background: #fff; white-space: nowrap; }
+.chip .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid #333; }
+.chip.off { opacity: .4; text-decoration: line-through; }
+
+.map { flex: 1; min-height: 0; }
+.locate { position: absolute; left: 10px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 500; background: #fff; border: 1px solid #999; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.err { position: absolute; top: 100px; left: 10px; right: 10px; z-index: 600; background: #FFEBEE; color: #B71C1C; padding: 10px; border-radius: 8px; font-size: 14px; }
+.toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 700; background: rgba(0,0,0,.82); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; max-width: 90vw; }
+
+.pop { font-size: 14px; line-height: 1.45; }
+.pid { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.pst { color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+.pplace { margin-top: 4px; font-weight: 600; }
+.paddr { color: #555; font-size: 13px; }
+.sbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 8px; }
+.sbtn { font-size: 15px; padding: 10px 4px; border-radius: 8px; border: 2px solid var(--c); background: #fff; color: var(--c); font-weight: 700; }
+.sbtn.on { background: var(--c); color: #fff; }
+.pmeta { color: #555; font-size: 12px; }
+.plink { font-size: 13px; }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: #fff; width: 100%; max-width: 480px; border-radius: 14px 14px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.sheet h2 { margin: 0; font-size: 18px; }
+.sheet .hint { margin: 0; font-size: 13px; color: #555; }
+.sheet label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.sheet input { font-size: 16px; padding: 10px; border: 1px solid #bbb; border-radius: 8px; }
+.sheet .row { display: flex; gap: 8px; }
+.sheet .row button { flex: 1; font-size: 16px; padding: 12px; border-radius: 8px; border: 1px solid #bbb; background: #fff; }
+.sheet .row .primary { background: #1565C0; color: #fff; border-color: #1565C0; font-weight: 700; }
+.sheet .link { background: none; border: none; color: #B71C1C; font-size: 13px; text-decoration: underline; align-self: flex-start; padding: 0; }
