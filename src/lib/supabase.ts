@@ -26,12 +26,13 @@ export type Board = {
 };
 
 export const STATUSES = [
-  { value: 0, label: '未', color: '#0288D1' },
-  { value: 1, label: '貼った', color: '#2E7D32' },
-  { value: 2, label: '異常', color: '#E65100' },
-  { value: 3, label: '要確認', color: '#8E24AA' },
+  // color：ピンの塗り色　accent：ボタンの枠・文字やラベルの色
+  { value: 0, label: '未', color: '#FFFFFF', accent: '#616161' },
+  { value: 1, label: '貼った', color: '#2E7D32', accent: '#2E7D32' },
+  { value: 2, label: '異常', color: '#E65100', accent: '#E65100' },
+  { value: 3, label: '要確認', color: '#8E24AA', accent: '#8E24AA' },
 ] as const;
 
 export function statusOf(v: number) {
-  return STATUSES.find((s) => s.value === v) ?? { value: v, label: '不明', color: '#666666' };
+  return STATUSES.find((s) => s.value === v) ?? { value: v, label: '不明', color: '#666666', accent: '#666666' };
 }
